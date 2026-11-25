@@ -71,7 +71,7 @@ struct MeetingRowView: View {
 
     private var editor: some View {
         HStack(spacing: 6) {
-            TimeEntryField(time: $timeDraft)
+            TimeEntryField(time: $timeDraft, onTabOut: { refocus($titleFocused) })
             TextField("Title", text: $titleDraft)
                 .textFieldStyle(.plain)
                 .focused($titleFocused)

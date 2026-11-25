@@ -93,7 +93,7 @@ struct PopoverView: View {
 
     private var addRow: some View {
         HStack(spacing: 8) {
-            TimeEntryField(time: $newTime)
+            TimeEntryField(time: $newTime, onTabOut: { refocus($addFieldFocused) })
             TextField(
                 "Meeting title",
                 text: $newTitle,
