@@ -184,7 +184,11 @@ struct PopoverView: View {
     }
 
     private func submit() {
-        if store.add(title: newTitle, time: newTime) { newTitle = "" }
+        if store.add(title: newTitle, time: newTime) {
+            newTitle = ""
+            // Ready for the next one, rather than keeping the last time.
+            newTime = Self.nextHalfHour(after: Date())
+        }
         addFieldFocused = true
     }
 

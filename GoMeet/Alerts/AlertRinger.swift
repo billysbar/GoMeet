@@ -93,7 +93,9 @@ final class AlertRinger {
         timer = Task { [weak self] in
             // ContinuousClock keeps counting through sleep, so after a wake
             // this fires straight away and `dueRings` sorts out what's stale.
-            let delay = max(0, next.fireAt.timeIntervalSinceNow)
+            // A small margin, so it never wakes a moment before the alert
+            // time (which would find nothing due and have to go round again).
+            let delay = max(0, next.fireAt.timeIntervalSinceNow) + 0.05
             guard (try? await Task.sleep(for: .seconds(delay))) != nil else { return }
             self?.fire(now: Date())
         }

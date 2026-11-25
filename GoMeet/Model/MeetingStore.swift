@@ -167,10 +167,22 @@ final class MeetingStore {
     }
 
     /// Today's date at `time`'s hour and minute.
+    ///
+    /// GoMeet is today-only, so a morning time that has already gone by
+    /// (and would drop straight off the list) is taken as the afternoon,
+    /// when that hasn't gone by yet: at 11:00, "2:40" means 14:40.
     private func todayAt(_ time: Date) -> Date? {
         let parts = calendar.dateComponents([.hour, .minute], from: time)
         guard let hour = parts.hour, let minute = parts.minute else { return nil }
-        return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: now())
+        let current = now()
+        guard let start = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: current) else { return nil }
+        func gone(_ date: Date) -> Bool { date.addingTimeInterval(Self.visibleAfterStart) <= current }
+        if hour < 12, gone(start),
+           let afternoon = calendar.date(bySettingHour: hour + 12, minute: minute, second: 0, of: current),
+           !gone(afternoon) {
+            return afternoon
+        }
+        return start
     }
 
     /// Trims whitespace and collapses newlines into a single-line title.

@@ -48,6 +48,34 @@ struct MeetingStoreTests {
         #expect(store.todaysMeetings.count == 2)  // hidden, not deleted
     }
 
+    @Test func pastMorningTimeIsTakenAsAfternoon() {
+        let store = makeStore(Clock(at(11, 0)))
+        store.add(title: "PM", time: at(2, 40))
+        #expect(store.todaysMeetings.map(\.start) == [at(14, 40)])
+    }
+
+    @Test func morningTimeStillAheadStaysMorning() {
+        let store = makeStore(Clock(at(9, 30)))
+        store.add(title: "AM", time: at(9, 50))
+        store.add(title: "Just started", time: at(9, 20))  // within 15 min: still shown, so kept
+        #expect(store.todaysMeetings.map(\.start) == [at(9, 20), at(9, 50)])
+    }
+
+    @Test func afternoonAndUnfixableTimesAreLeftAlone() {
+        let store = makeStore(Clock(at(23, 0)))
+        store.add(title: "Evening", time: at(14, 40))   // 24-hour time: as typed
+        store.add(title: "Too late", time: at(9, 0))    // 21:00 has gone too
+        #expect(store.todaysMeetings.map(\.start) == [at(9, 0), at(14, 40)])
+    }
+
+    @Test func editUsesTheSameAfternoonRule() throws {
+        let store = makeStore(Clock(at(11, 0)))
+        store.add(title: "M", time: at(12, 0))
+        let id = try #require(store.meetings.first?.id)
+        store.update(id, title: "M", time: at(3, 15))
+        #expect(store.meetings.map(\.start) == [at(15, 15)])
+    }
+
     @Test func rejectsEmptyTitle() {
         let store = makeStore(Clock(at(9, 0)))
         #expect(!store.add(title: "  \n ", time: at(10, 0)))
