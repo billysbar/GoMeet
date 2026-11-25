@@ -1,0 +1,65 @@
+name: GoMeet
+options:
+  bundleIdPrefix: dev.gomeet
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set DEVELOPMENT_TEAM to your personal team ID (stable signature, avoids
+    # stale login items and repeated notification prompts).
+    # "-" = ad-hoc fallback; fine for building.
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+
+targets:
+  GoMeet:
+    type: application
+    platform: macOS
+    sources:
+      - GoMeet
+    info:
+      path: GoMeet/Info.plist
+      properties:
+        CFBundleDisplayName: GoMeet
+        # Without these, XcodeGen writes literal "1.0"/"1" defaults that
+        # override MARKETING_VERSION / CURRENT_PROJECT_VERSION.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSUIElement: true            # menu bar only, no Dock icon
+        LSApplicationCategoryType: public.app-category.productivity
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.gomeet.GoMeet
+        ENABLE_HARDENED_RUNTIME: YES
+
+  # Hostless unit tests: compile the model layer directly so running tests
+  # never launches the menu bar app or touches the real meetings.json.
+  GoMeetTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - GoMeetTests
+      - GoMeet/Model
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: dev.gomeet.GoMeetTests
+
+schemes:
+  GoMeet:
+    build:
+      targets:
+        GoMeet: all
+        GoMeetTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - GoMeetTests
