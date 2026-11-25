@@ -9,7 +9,7 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/settings.png" width="300" alt="Settings: first and final alert, ring length and sound, launch at login, test ring"><br><b>Settings</b></td>
-    <td align="center" valign="top"><img src="docs/screenshots/ring.png" width="300" alt="Ringing panel for the final alert, with a Silence button"><br><b>Final alert</b> · rings for 15 s, or until silenced</td>
+    <td align="center" valign="top"><img src="docs/screenshots/ring.png" width="300" alt="Ringing panel for the final alert, with a Silence button"><br><b>Final alert</b> · rings for 15s, or until silenced</td>
   </tr>
 </table>
 
