@@ -34,11 +34,15 @@ struct PopoverView: View {
                     showingSettings = false
                 }
             } else {
-                Text(Date(), format: .dateTime.weekday(.wide).day().month(.wide))
-                    .font(.system(size: 13, weight: .semibold))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16)
-                    .padding(.top, 14)
+                // On a timeline: the window stays alive between openings, and
+                // a bare Date() wouldn't redraw when the day changes.
+                TimelineView(.everyMinute) { context in
+                    Text(context.date, format: .dateTime.weekday(.wide).day().month(.wide))
+                        .font(.system(size: 13, weight: .semibold))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 14)
 
                 addRow
                 Divider().padding(.horizontal, 16)
