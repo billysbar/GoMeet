@@ -74,6 +74,15 @@ struct SettingsView: View {
                 Button("Restore defaults") { settings.resetToDefaults() }
                     .disabled(settings.alerts == AlertSettings())
             }
+
+            VStack(spacing: 4) {
+                Text("GoMeet").font(.system(size: 13, weight: .semibold))
+                Text("Version \(Self.version)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, 4)
         }
         .toggleStyle(.checkbox)
         .pickerStyle(.menu)
@@ -81,6 +90,10 @@ struct SettingsView: View {
         .padding(.vertical, 14)
         // Hear a sound when choosing it.
         .onChange(of: settings.alerts.ringSound) { _, name in ringer.preview(sound: name) }
+    }
+
+    private static var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–"
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
