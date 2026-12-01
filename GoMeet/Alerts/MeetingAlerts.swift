@@ -77,10 +77,13 @@ final class MeetingAlerts {
         let at = meeting.start.formatted(date: .omitted, time: .shortened)
         let unit = alert.minutesBefore == 1 ? "minute" : "minutes"
         content.body = "Starts in \(alert.minutesBefore) \(unit) · \(at)"
-        // One sound. The final alert always has it, as the fallback when
-        // GoMeet isn't running to ring.
+        // One sound. The first alert uses the one chosen for ringing. The
+        // final alert always has one, as the fallback when GoMeet isn't
+        // running to ring.
         switch alert.kind {
-        case .early: content.sound = settings.earlySound ? .default : nil
+        case .early:
+            let name = UNNotificationSoundName("\(settings.ringSound).aiff")
+            content.sound = settings.earlySound ? UNNotificationSound(named: name) : nil
         case .final: content.sound = .default
         }
 

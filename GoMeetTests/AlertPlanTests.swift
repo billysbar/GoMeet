@@ -77,6 +77,51 @@ struct AlertPlanTests {
         #expect(due.map(\.minutesBefore) == [10, 10])
     }
 
+    @Test func earlyPanelClosesAfterItsDurationFromTheAlertTime() {
+        let meeting = Meeting(title: "Standup", start: at(9, 50))
+        let early = AlertPlan.alerts(for: meeting, now: at(9, 0))[0]
+        let closes = AlertPlan.earlyPanelClosesAt(early, start: meeting.start, settings: AlertSettings())
+        #expect(closes == at(9, 40, second: 15))
+    }
+
+    @Test func earlyPanelNeverOutlastsTheStart() {
+        let meeting = Meeting(title: "Standup", start: at(9, 50))
+        let early = AlertPlan.alerts(for: meeting, now: at(9, 0))[0]
+        var settings = AlertSettings()
+        settings.earlyPanelSeconds = 60
+        #expect(AlertPlan.earlyPanelClosesAt(early, start: at(9, 40, second: 30), settings: settings) == at(9, 40, second: 30))
+    }
+
+    @Test func panelQueueKeepsADueAlertNotYetShown() {
+        let meeting = Meeting(title: "Standup", start: at(9, 50))
+        let queued = AlertPlan.panelQueue(previous: [], meetings: [meeting], settings: AlertSettings(), now: at(9, 0))
+        let later = AlertPlan.panelQueue(previous: queued, meetings: [meeting], settings: AlertSettings(), now: at(9, 49))
+        #expect(later == queued)
+    }
+
+    @Test func panelQueueDropsDueAlertsOfMovedOrDeletedMeetings() {
+        var meeting = Meeting(title: "Standup", start: at(9, 50))
+        let queued = AlertPlan.panelQueue(previous: [], meetings: [meeting], settings: AlertSettings(), now: at(9, 0))
+        #expect(AlertPlan.panelQueue(previous: queued, meetings: [], settings: AlertSettings(), now: at(9, 49)).isEmpty)
+        meeting.start = at(9, 51)
+        let moved = AlertPlan.panelQueue(previous: queued, meetings: [meeting], settings: AlertSettings(), now: at(9, 50))
+        #expect(moved.isEmpty)
+    }
+
+    @Test func panelQueueDoesNotInventPastAlerts() {
+        let meeting = Meeting(title: "Soon", start: at(9, 50))
+        let queued = AlertPlan.panelQueue(previous: [], meetings: [meeting], settings: AlertSettings(), now: at(9, 49))
+        #expect(queued.isEmpty)
+    }
+
+    @Test func panelQueueHasNoFinalAlertWhenRingingIsOff() {
+        let meeting = Meeting(title: "Standup", start: at(9, 50))
+        var settings = AlertSettings()
+        settings.ringEnabled = false
+        let queued = AlertPlan.panelQueue(previous: [], meetings: [meeting], settings: settings, now: at(9, 0))
+        #expect(queued.map(\.kind) == [.early])
+    }
+
     @Test func multipleMeetings() {
         let a = Meeting(title: "A", start: at(10, 0))
         let b = Meeting(title: "B", start: at(11, 0))

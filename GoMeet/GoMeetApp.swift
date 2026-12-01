@@ -9,9 +9,9 @@ struct GoMeetApp: App {
         MenuBarExtra {
             PopoverView(store: app.store, settings: app.settings, alerts: app.alerts, ringer: app.ringer, loginItem: app.loginItem)
         } label: {
-            // A different icon while ringing, so it's clear where to silence it.
+            // A different icon while a ring is open, so it's clear where to close it.
             Image(systemName: app.ringer.rings.isEmpty ? "bell" : "bell.and.waves.left.and.right.fill")
-                .accessibilityLabel(app.ringer.rings.isEmpty ? "GoMeet" : "GoMeet: alert ringing")
+                .accessibilityLabel(app.ringer.rings.isEmpty ? "GoMeet" : "GoMeet: alert open")
         }
         .menuBarExtraStyle(.window)
     }

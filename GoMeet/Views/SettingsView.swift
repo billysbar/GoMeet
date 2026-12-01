@@ -30,6 +30,12 @@ struct SettingsView: View {
                     minutesMenu($settings.alerts.earlyMinutes, options: AlertSettings.earlyMinuteOptions)
                 }
                 .disabled(!settings.alerts.earlyEnabled)
+                row("Show for") {
+                    Picker("Show for", selection: $settings.alerts.earlyPanelSeconds) {
+                        ForEach(AlertSettings.earlyPanelSecondOptions, id: \.self) { Text("\($0) seconds").tag($0) }
+                    }
+                }
+                .disabled(!settings.alerts.earlyEnabled)
                 Toggle(isOn: $settings.alerts.earlySound) { Text("Play a sound") }
                     .disabled(!settings.alerts.earlyEnabled)
             }

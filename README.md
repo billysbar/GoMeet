@@ -1,6 +1,6 @@
 # GoMeet
 
-A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time, type a title, press Enter. GoMeet sends a notification **10 minutes** and **2 minutes** before each meeting. There's no Dock icon, no calendar sync, and no other days: at midnight the list starts fresh.
+A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time, type a title, press Enter. GoMeet alerts you **10 minutes** and **2 minutes** before each meeting. There's no Dock icon, no calendar sync, and no other days: at midnight the list starts fresh.
 
 <table>
   <tr>
@@ -9,7 +9,7 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
   </tr>
   <tr>
     <td align="center"><img src="docs/screenshots/settings.png" width="300" alt="Settings: first and final alert, ring length and sound, launch at login, test ring"><br><b>Settings</b></td>
-    <td align="center" valign="top"><img src="docs/screenshots/ring.png" width="300" alt="Ringing panel for the final alert, with a Silence button"><br><b>Final alert</b> · rings for 15s, or until silenced</td>
+    <td align="center" valign="top"><img src="docs/screenshots/ring.png" width="300" alt="Ringing panel for the final alert, with a Silence button"><br><b>Final alert</b> · sounds for 15s, stays open until closed</td>
   </tr>
 </table>
 
@@ -19,10 +19,10 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
 - **Edit:** double-click a meeting, or hover over it and click ✎. Enter or ✓ saves; Esc or ✕ cancels.
 - **Delete:** hover over a meeting and click 🗑. Deleting is permanent; there's no history.
 - **Alerts** (defaults):
-  - **First alert, 10 minutes before:** a notification with one sound.
-  - **Final alert, 2 minutes before:** a notification, and while GoMeet is running it also rings for 15 seconds. You get a repeating sound, a floating panel and a ringing menu bar icon. **Silence**, in the panel or at the top of the popover, stops it sooner.
+  - **First alert, 10 minutes before:** a notification that plays the ring sound once. While GoMeet is running, the floating panel also shows, and closes itself after 15 seconds.
+  - **Final alert, 2 minutes before:** a notification, and while GoMeet is running it also rings for 15 seconds. You get a repeating sound, a floating panel and a ringing menu bar icon. **Silence**, in the panel or at the top of the popover, stops the sound and closes the panel. If you don't press it, the sound still stops by itself, but the panel and icon stay until you press **Close**, even after the meeting has started.
   - The notifications still arrive if GoMeet has quit.
-- **Settings** (⚙ or ⌘, in the popover): turn each alert on or off and choose its time. For the first alert you can turn its sound off. For the final alert you can turn ringing on or off and choose how long it rings and which sound it uses. Settings also has Launch at login, **Test ring** and **Restore defaults**. An alert whose time has already passed is skipped, so a meeting added 5 minutes before it starts gets only the 2-minute alert. Meetings that have started are greyed out, then drop off the list 15 minutes after they start.
+- **Settings** (⚙ or ⌘, in the popover): turn each alert on or off and choose its time. For the first alert you can choose how long its panel shows (15 seconds by default; it's only shown while GoMeet is running) and turn its sound off. For the final alert you can turn ringing on or off and choose how long it rings and which sound it uses. Settings also has Launch at login, **Test ring** and **Restore defaults**. An alert whose time has already passed is skipped, so a meeting added 5 minutes before it starts gets only the 2-minute alert. Meetings that have started are greyed out, then drop off the list 15 minutes after they start.
 - **Launch at login:** in Settings. Use it from the `/Applications` copy.
 
 ## Requirements
@@ -39,7 +39,7 @@ scripts/install.sh --skip-tests
 
 On first launch, allow notifications when macOS asks. If you said no, GoMeet shows a notice with a link to System Settings → Notifications.
 
-**Focus / Do Not Disturb** can hide the notifications (add GoMeet to the Focus's allowed apps to let them through), but not the ringing. The ringing plays at your Mac's volume, so muting the Mac mutes it.
+**Focus / Do Not Disturb** can hide the notifications (add GoMeet to the Focus's allowed apps to let them through), but not GoMeet's panel or the ringing. The ringing plays at your Mac's volume, so muting the Mac mutes it.
 
 ## Development
 

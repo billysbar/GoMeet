@@ -49,7 +49,27 @@ enum AlertPlan {
         meetings.flatMap { alerts(for: $0, now: now, settings: settings) }
     }
 
-    /// Which of `pending` should start ringing at `now`: those whose time
+    /// The alerts still waiting for a panel, earliest first: those to come,
+    /// plus any in `previous` that are due but not yet shown (after sleep, or
+    /// a late timer), unless their meeting has moved or gone. The final alert
+    /// only has a panel when ringing is on.
+    static func panelQueue(
+        previous: [PlannedAlert], meetings: [Meeting], settings: AlertSettings, now: Date
+    ) -> [PlannedAlert] {
+        alerts(for: meetings, now: .distantPast, settings: settings)
+            .filter { $0.kind == .early || settings.ringEnabled }
+            .filter { $0.fireAt > now || previous.contains($0) }
+            .sorted { $0.fireAt < $1.fireAt }
+    }
+
+    /// When the first alert's panel closes by itself. Counted from the
+    /// alert time, not from when it was shown, so a late wake doesn't show a
+    /// stale "In 10 min". Never later than the start.
+    static func earlyPanelClosesAt(_ alert: PlannedAlert, start: Date, settings: AlertSettings) -> Date {
+        min(alert.fireAt.addingTimeInterval(TimeInterval(settings.earlyPanelSeconds)), start)
+    }
+
+    /// Which of `pending` should open a panel at `now`: those whose time
     /// has come, at most one per meeting (the latest), and none for a
     /// meeting that has already started or no longer exists. Earliest first.
     static func dueRings(pending: [PlannedAlert], meetings: [Meeting], now: Date) -> [PlannedAlert] {

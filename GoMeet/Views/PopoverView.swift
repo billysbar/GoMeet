@@ -206,7 +206,7 @@ struct PopoverView: View {
     }
 }
 
-/// Shown at the top of the popover while an alert rings: always reachable
+/// Shown at the top of the popover while a ring is open: always reachable
 /// from the menu bar, even if the floating panel is hidden or off screen.
 struct SilenceBar: View {
     let ringer: AlertRinger
@@ -221,7 +221,7 @@ struct SilenceBar: View {
                 .lineLimit(1)
                 .truncationMode(.tail)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            Button("Silence") { ringer.silenceAll() }
+            Button(ringer.rings.contains(where: \.isSounding) ? "Silence" : "Close") { ringer.silenceAll() }
                 .buttonStyle(.borderedProminent)
         }
         .padding(.horizontal, 16)

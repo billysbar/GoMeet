@@ -2,13 +2,16 @@ import Foundation
 import Observation
 
 /// What the two alerts do. Defaults: a 10-minute notification with one
-/// sound, and a 2-minute notification that also rings for 15 seconds.
+/// sound and a 15-second panel, and a 2-minute notification that also rings
+/// for 15 seconds.
 struct AlertSettings: Codable, Equatable, Sendable {
-    /// First alert: a notification only.
+    /// First alert: a notification, plus a panel while GoMeet is running.
     var earlyEnabled = true
     var earlyMinutes = 10
     /// Whether the first notification plays its (single) sound.
     var earlySound = true
+    /// How long its panel stays open.
+    var earlyPanelSeconds = 15
 
     /// Final alert: a notification, plus ringing while GoMeet is running.
     var finalEnabled = true
@@ -21,6 +24,7 @@ struct AlertSettings: Codable, Equatable, Sendable {
     // Kept apart, so the two alerts can never land on the same minute.
     static let earlyMinuteOptions = [5, 10, 15, 30]
     static let finalMinuteOptions = [1, 2, 3]
+    static let earlyPanelSecondOptions = [5, 10, 15, 30, 60]
     static let ringSecondOptions = [5, 10, 15, 30, 60]
     static let soundNames = [
         "Basso", "Blow", "Bottle", "Frog", "Funk", "Glass", "Hero",
@@ -30,7 +34,7 @@ struct AlertSettings: Codable, Equatable, Sendable {
     init() {}
 
     private enum CodingKeys: String, CodingKey {
-        case earlyEnabled, earlyMinutes, earlySound
+        case earlyEnabled, earlyMinutes, earlySound, earlyPanelSeconds
         case finalEnabled, finalMinutes, ringEnabled, ringSeconds, ringSound
     }
 
@@ -42,6 +46,7 @@ struct AlertSettings: Codable, Equatable, Sendable {
         earlyEnabled = try c.decodeIfPresent(Bool.self, forKey: .earlyEnabled) ?? d.earlyEnabled
         earlyMinutes = Self.pick(try c.decodeIfPresent(Int.self, forKey: .earlyMinutes), in: Self.earlyMinuteOptions, or: d.earlyMinutes)
         earlySound = try c.decodeIfPresent(Bool.self, forKey: .earlySound) ?? d.earlySound
+        earlyPanelSeconds = Self.pick(try c.decodeIfPresent(Int.self, forKey: .earlyPanelSeconds), in: Self.earlyPanelSecondOptions, or: d.earlyPanelSeconds)
         finalEnabled = try c.decodeIfPresent(Bool.self, forKey: .finalEnabled) ?? d.finalEnabled
         finalMinutes = Self.pick(try c.decodeIfPresent(Int.self, forKey: .finalMinutes), in: Self.finalMinuteOptions, or: d.finalMinutes)
         ringEnabled = try c.decodeIfPresent(Bool.self, forKey: .ringEnabled) ?? d.ringEnabled
