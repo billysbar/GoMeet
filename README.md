@@ -69,3 +69,21 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 - Meetings are stored locally in `~/Library/Application Support/GoMeet/meetings.json`. Debug builds use `meetings-debug.json`. Nothing leaves your Mac.
 - Meetings from earlier days are removed from the file at launch and at midnight.
 - Writes are atomic. If the file is corrupt, it's moved aside as `meetings.corrupt-<timestamp>.json`. If the file can't be read, GoMeet won't save until that's fixed.
+
+## License
+
+[MIT](LICENSE) © 2026 Alan Dodson.
+
+---
+
+<h3 align="center">More apps by the same developer</h3>
+
+<div align="center">
+
+| App | What it is |
+| :-- | :-- |
+| ✅ [**GoTodo**](https://github.com/billysbar/GoTODO) | A fast to-do list in the macOS menu bar · open source |
+| 🔔 **GoMeet** *(this app)* | Today's meetings in the menu bar, with alerts before each one · open source |
+| 🚦 [**GoNoGo**](https://usegonogo.com/) | [usegonogo.com](https://usegonogo.com/) · closed source |
+
+</div>
