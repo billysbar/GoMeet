@@ -30,7 +30,18 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
 - macOS 15 or later
 - To build it: Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Install or update
+## Install without Xcode
+
+Download `GoMeet-<version>.zip` from the [latest release](https://github.com/billysbar/GoMeet/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoMeet-<version>.zip.sha256`). Unzip it and drag **GoMeet** into `/Applications`.
+
+GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either:
+
+- Open it once (double-click, or right-click → Open). When macOS refuses, go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**; or
+- run `xattr -dr com.apple.quarantine /Applications/GoMeet.app` in Terminal, then open it.
+
+Because the signature is ad-hoc, it changes with each version. After an update, macOS may ask again for notifications, and you may need to switch **Launch at login** off and on. The app has no network access, and the source here is what's built. Prefer to build it yourself? Use the section below.
+
+## Install or update (from source)
 
 ```sh
 scripts/install.sh            # test, build Release, install to /Applications, launch
@@ -42,6 +53,10 @@ On first launch, allow notifications when macOS asks. If you said no, GoMeet sho
 Builds are ad-hoc signed by default, so every install has a new signature and macOS may ask again for notifications or launch at login. To keep them, set `DEVELOPMENT_TEAM` in `project.yml` once.
 
 **Focus / Do Not Disturb** can hide the notifications (add GoMeet to the Focus's allowed apps to let them through), but not GoMeet's panel or the ringing. The ringing plays at your Mac's volume, so muting the Mac mutes it.
+
+## Releasing
+
+`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoMeet-<version>.zip` and its SHA-256. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It prints the `gh release create` command to publish it.
 
 ## Development
 

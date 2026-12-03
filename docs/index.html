@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoMeet – a menu bar app for today's meetings (macOS)</title>
+<meta name="description" content="GoMeet is a tiny macOS menu bar app for today's meetings. Add a time and a title, and get alerts 10 and 2 minutes before. No calendar sync, no account, nothing leaves your Mac.">
+<link rel="canonical" href="https://billysbar.github.io/GoMeet/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GoMeet – today's meetings in your menu bar">
+<meta property="og:description" content="Alerts 10 and 2 minutes before each meeting. Local only, free and open source.">
+<meta property="og:url" content="https://billysbar.github.io/GoMeet/">
+<meta property="og:image" content="https://billysbar.github.io/GoMeet/screenshots/meetings.png">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { color-scheme: light dark; --accent: #e8920c; --fg: #1d1d1f; --muted: #6e6e73; --bg: #fff; --card: #f5f5f7; }
+  @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #161618; --card: #232326; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; color: var(--fg); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; }
+  h2 { font-size: 26px; margin: 56px 0 12px; }
+  p.lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
+  a { color: var(--accent); }
+  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
+  figure { margin: 0; background: var(--card); border-radius: 14px; padding: 14px; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  ul { padding-left: 22px; } li { margin: 6px 0; }
+  code { background: var(--card); padding: 2px 6px; border-radius: 5px; font-size: 14px; }
+  pre { background: var(--card); padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  pre code { padding: 0; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 64px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GoMeet</h1>
+  <p class="lead">A tiny menu bar app for <strong>today's meetings</strong>. Pick a time, type a title, press Enter. Get alerted 10 and 2 minutes before.</p>
+  <a class="button" href="https://github.com/billysbar/GoMeet/releases/latest">Download for macOS</a>
+  <div class="meta">Free and open source (MIT) · macOS 15 or later · Apple silicon and Intel</div>
+
+  <div class="shots">
+    <figure><img src="screenshots/meetings.png" alt="Today's meetings, with a started meeting greyed out" width="612" height="686"><figcaption>Today's list. Edit or delete on hover.</figcaption></figure>
+    <figure><img src="screenshots/ring.png" alt="The ringing panel for the final alert, with a Silence button" width="612" height="194"><figcaption>The final alert rings until you silence it.</figcaption></figure>
+    <figure><img src="screenshots/settings.png" alt="Settings: alert times, ring length and sound, launch at login" width="612" height="876"><figcaption>Choose alert times, sounds and ring length.</figcaption></figure>
+  </div>
+
+  <h2>Why GoMeet</h2>
+  <ul>
+    <li><strong>Only today.</strong> No calendar sync, no other days. At midnight the list starts fresh.</li>
+    <li><strong>Hard to miss.</strong> A notification 10 minutes before, then a notification and a ringing panel 2 minutes before.</li>
+    <li><strong>Quick to add.</strong> A morning time that has already passed is taken as the afternoon, so at 11:00, "2:40" means 14:40.</li>
+    <li><strong>Private.</strong> Meetings are stored in a local file. GoMeet has no account, no analytics and no network access.</li>
+  </ul>
+
+  <h2>Install</h2>
+  <p>Download the zip from the <a href="https://github.com/billysbar/GoMeet/releases/latest">latest release</a>, unzip it and drag <strong>GoMeet</strong> to <code>/Applications</code>.</p>
+  <p>GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
+  <pre><code>xattr -dr com.apple.quarantine /Applications/GoMeet.app</code></pre>
+  <p>After an update macOS may ask again for notification permission. You can check the download against the <code>.sha256</code> file on the release page, or <a href="https://github.com/billysbar/GoMeet#install-or-update-from-source">build it yourself</a> from the source.</p>
+
+  <h2>Privacy</h2>
+  <p>Everything stays on your Mac, in <code>~/Library/Application Support/GoMeet/</code>. Meetings from earlier days are deleted at midnight. The code is open, so you can check this.</p>
+
+  <footer>
+    <a href="https://github.com/billysbar/GoMeet">Source on GitHub</a> · <a href="https://github.com/billysbar/GoMeet/issues">Report a problem</a> · MIT licence © 2026 Alan Dodson
+  </footer>
+</main>
+</body>
+</html>
