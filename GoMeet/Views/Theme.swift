@@ -25,10 +25,6 @@ enum Theme {
     /// `.picker`: the system hour/minute field with a stepper (the original).
     /// `.menus`: hour and minute pop-up menus, minutes in 5-minute steps.
     static let timeEntry: TimeEntryStyle = .picker
-
-    /// Gap between repeats of the ring sound (short, so it sounds
-    /// continuous). The sound, and how long it rings, are in Settings.
-    static let ringInterval: Duration = .seconds(1)
 }
 
 extension View {

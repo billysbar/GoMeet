@@ -13,6 +13,9 @@ final class MeetingAlerts {
     }
 
     private(set) var permission: Permission = .unknown
+    /// Called when notifications become allowed after not being, so
+    /// reminders that couldn't be scheduled before can be.
+    @ObservationIgnored var onPermissionAllowed: (() -> Void)?
 
     @ObservationIgnored private let center = UNUserNotificationCenter.current()
     @ObservationIgnored private let presenter = ForegroundPresenter()
@@ -36,11 +39,13 @@ final class MeetingAlerts {
     /// Re-reads the setting, which the user can change in System Settings.
     func refreshPermission() async {
         let settings = await center.notificationSettings()
+        let was = permission
         switch settings.authorizationStatus {
         case .authorized, .provisional: permission = .allowed
         case .denied: permission = .denied
         default: permission = .unknown
         }
+        if permission == .allowed, was != .allowed { onPermissionAllowed?() }
     }
 
     /// Replaces every pending reminder with the ones `meetings` need now.
@@ -50,10 +55,17 @@ final class MeetingAlerts {
         let requests = AlertPlan.alerts(for: meetings, now: now, settings: settings).compactMap { alert in
             meetings.first { $0.id == alert.meetingID }.map { Self.request(for: alert, meeting: $0, settings: settings) }
         }
+        let keep = Set(requests.map(\.identifier))
         let previous = lastSync
         lastSync = Task { [center, logger] in
             await previous?.value
             center.removeAllPendingNotificationRequests()
+            // Already-delivered reminders for deleted or moved meetings
+            // would otherwise stay in Notification Center with stale text.
+            let stale = await center.deliveredNotifications()
+                .map(\.request.identifier)
+                .filter { !keep.contains($0) }
+            if !stale.isEmpty { center.removeDeliveredNotifications(withIdentifiers: stale) }
             for request in requests {
                 do {
                     try await center.add(request)
@@ -87,9 +99,13 @@ final class MeetingAlerts {
         case .final: content.sound = .default
         }
 
-        let parts = Calendar.current.dateComponents(
+        // Pin the zone the components were read in, so the trigger is the
+        // same instant even if the system zone changes before it fires.
+        let calendar = Calendar.current
+        var parts = calendar.dateComponents(
             [.year, .month, .day, .hour, .minute, .second], from: alert.fireAt
         )
+        parts.timeZone = calendar.timeZone
         let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)
         return UNNotificationRequest(identifier: alert.id, content: content, trigger: trigger)
     }

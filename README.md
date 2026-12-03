@@ -39,6 +39,8 @@ scripts/install.sh --skip-tests
 
 On first launch, allow notifications when macOS asks. If you said no, GoMeet shows a notice with a link to System Settings → Notifications.
 
+Builds are ad-hoc signed by default, so every install has a new signature and macOS may ask again for notifications or launch at login. To keep them, set `DEVELOPMENT_TEAM` in `project.yml` once.
+
 **Focus / Do Not Disturb** can hide the notifications (add GoMeet to the Focus's allowed apps to let them through), but not GoMeet's panel or the ringing. The ringing plays at your Mac's volume, so muting the Mac mutes it.
 
 ## Development
@@ -54,9 +56,9 @@ xcodebuild -scheme GoMeet -destination "platform=macOS,arch=$(uname -m)" -derive
 GoMeet/
   GoMeetApp.swift          app entry: MenuBarExtra + AppModel (day rollover, wiring)
   LoginItem.swift          launch at login (SMAppService)
-  Alerts/MeetingAlerts.swift   schedules local notifications
-  Model/                   Meeting, MeetingPersistence, MeetingStore, AlertPlan (pure logic)
-  Views/                   PopoverView, MeetingRowView, Theme
+  Alerts/                  MeetingAlerts (local notifications), AlertRinger (panels, ringing)
+  Model/                   Meeting, MeetingPersistence, MeetingStore, AlertSettings, AlertPlan (pure logic)
+  Views/                   PopoverView, MeetingRowView, SettingsView, TimeEntryField, RingView, Theme
 GoMeetTests/               Swift Testing; compiles Model/ directly, no app host
 scripts/install.sh         build + install
 scripts/make-icon.swift    draws the app icon (original artwork, no SF Symbols)
@@ -68,7 +70,7 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 
 - Meetings are stored locally in `~/Library/Application Support/GoMeet/meetings.json`. Debug builds use `meetings-debug.json`. Nothing leaves your Mac.
 - Meetings from earlier days are removed from the file at launch and at midnight.
-- Writes are atomic. If the file is corrupt, it's moved aside as `meetings.corrupt-<timestamp>.json`. If the file can't be read, GoMeet won't save until that's fixed.
+- Writes are atomic. If the file is corrupt, it's moved aside as `meetings.corrupt-<timestamp>.json` (it contains meeting titles, so copies older than 30 days are deleted at launch). If the file can't be read, GoMeet won't save until that's fixed.
 
 ## License
 

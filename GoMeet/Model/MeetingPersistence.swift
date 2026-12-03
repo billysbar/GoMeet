@@ -35,6 +35,7 @@ struct MeetingPersistence: Sendable {
     }
 
     func load(now: Date = Date()) -> LoadResult {
+        removeOldQuarantined(now: now)
         let data: Data
         do {
             data = try Data(contentsOf: fileURL)
@@ -49,13 +50,35 @@ struct MeetingPersistence: Sendable {
         } catch {
             let stamp = Int(now.timeIntervalSince1970)
             let destination = fileURL.deletingLastPathComponent()
-                .appending(path: "meetings.corrupt-\(stamp).json", directoryHint: .notDirectory)
+                .appending(path: "\(Self.quarantinePrefix(for: fileURL))\(stamp).json", directoryHint: .notDirectory)
             do {
                 try FileManager.default.moveItem(at: fileURL, to: destination)
                 return .quarantined(destination)
             } catch {
                 return .unreadable("Saved meetings are corrupt and could not be moved aside: \(error.localizedDescription)")
             }
+        }
+    }
+
+    /// Quarantined files hold meeting titles, so they're only kept this long.
+    static let quarantineRetention: TimeInterval = 30 * 24 * 3600
+
+    /// `meetings.corrupt-` for `meetings.json`, `meetings-debug.corrupt-` for
+    /// the Debug file, so the two builds never touch each other's.
+    private static func quarantinePrefix(for fileURL: URL) -> String {
+        "\(fileURL.deletingPathExtension().lastPathComponent).corrupt-"
+    }
+
+    /// Deletes this file's quarantined copies older than `quarantineRetention`.
+    func removeOldQuarantined(now: Date = Date()) {
+        let directory = fileURL.deletingLastPathComponent()
+        let prefix = Self.quarantinePrefix(for: fileURL)
+        let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+        for name in names where name.hasPrefix(prefix) && name.hasSuffix(".json") {
+            let stamp = name.dropFirst(prefix.count).dropLast(".json".count)
+            guard let seconds = TimeInterval(stamp),
+                  now.timeIntervalSince1970 - seconds > Self.quarantineRetention else { continue }
+            try? FileManager.default.removeItem(at: directory.appending(path: name, directoryHint: .notDirectory))
         }
     }
 

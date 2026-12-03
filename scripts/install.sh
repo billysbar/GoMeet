@@ -42,6 +42,9 @@ xcodebuild -scheme GoMeet -configuration Release -destination "platform=macOS,ar
   -derivedDataPath build build -quiet
 [[ -d "$BUILT" ]] || die "build product not found at $BUILT"
 codesign --verify --deep --strict "$BUILT" || die "built app failed signature verification."
+if codesign -dv "$BUILT" 2>&1 | grep -q "Signature=adhoc"; then
+  echo "warning: ad-hoc signed. Each build gets a new signature, so launch at login and notification permission may need re-approving. Set DEVELOPMENT_TEAM in project.yml to avoid this." >&2
+fi
 
 # Refuse to replace anything at $DEST that isn't GoMeet.
 if [[ -e "$DEST" ]]; then
@@ -51,8 +54,11 @@ fi
 
 step "Quitting running GoMeet (if any)"
 osascript -e "quit app id \"$BUNDLE_ID\"" >/dev/null 2>&1 || true
-for _ in {1..20}; do pgrep -x GoMeet >/dev/null || break; sleep 0.25; done
-pgrep -x GoMeet >/dev/null && die "GoMeet is still running; quit it and re-run."
+# Match the installed binary's path, not the name: a Debug build run from
+# Xcode is also called GoMeet.
+RUNNING="^$DEST/Contents/MacOS/GoMeet"
+for _ in {1..20}; do pgrep -f "$RUNNING" >/dev/null || break; sleep 0.25; done
+pgrep -f "$RUNNING" >/dev/null && die "GoMeet is still running; quit it and re-run."
 
 step "Installing to $DEST"
 # Stage next to the destination, then swap, so a failed copy never leaves

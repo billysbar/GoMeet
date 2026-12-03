@@ -36,6 +36,10 @@ struct Ring: Identifiable, Equatable {
 @MainActor
 @Observable
 final class AlertRinger {
+    /// Gap between repeats of the ring sound (short, so it sounds
+    /// continuous). The sound, and how long it rings, are in Settings.
+    private static let ringInterval: Duration = .seconds(1)
+
     private(set) var rings: [Ring] = []
 
     @ObservationIgnored private var meetings: [Meeting] = []
@@ -196,7 +200,7 @@ final class AlertRinger {
                     return
                 }
                 NSSound(named: self.settings.ringSound)?.play()
-                try? await Task.sleep(for: Theme.ringInterval)
+                try? await Task.sleep(for: Self.ringInterval)
             }
         }
     }

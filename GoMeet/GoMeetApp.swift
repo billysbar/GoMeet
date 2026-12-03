@@ -41,14 +41,20 @@ final class AppModel {
             alerts.sync(store.todaysMeetings, settings: new)
             ringer.update(store.todaysMeetings, settings: new)
         }
+        alerts.onPermissionAllowed = { [alerts, store, settings] in
+            alerts.sync(store.todaysMeetings, settings: settings.alerts)
+        }
         store.purgeOtherDays()  // first sync now that the callback is set
 
         Task { [alerts] in await alerts.requestPermission() }
 
-        // Day rollover, and waking from sleep (timers don't fire while
+        // Day rollover, time-zone change, and waking from sleep (timers don't fire while
         // asleep). Purging also resyncs alerts.
         let center = NotificationCenter.default
         observers.append(center.addObserver(forName: .NSCalendarDayChanged, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.dayMayHaveChanged() }
+        })
+        observers.append(center.addObserver(forName: .NSSystemTimeZoneDidChange, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.dayMayHaveChanged() }
         })
         observers.append(NSWorkspace.shared.notificationCenter.addObserver(
@@ -67,7 +73,7 @@ final class AppModel {
     /// Backup for NSCalendarDayChanged: wake just after the next midnight.
     private func scheduleMidnight() {
         midnight?.cancel()
-        let calendar = Calendar.current
+        let calendar = Calendar.autoupdatingCurrent
         guard let next = calendar.nextDate(
             after: Date(), matching: DateComponents(hour: 0, minute: 0, second: 1), matchingPolicy: .nextTime
         ) else { return }

@@ -9,16 +9,19 @@ final class Clock {
 }
 
 @MainActor
-struct MeetingStoreTests {
+final class MeetingStoreTests {
     let calendar: Calendar = {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone(identifier: "Europe/London")!
         return c
     }()
     let persistence: MeetingPersistence
+    private let directory: URL
+
+    deinit { try? FileManager.default.removeItem(at: directory) }
 
     init() {
-        let directory = FileManager.default.temporaryDirectory
+        directory = FileManager.default.temporaryDirectory
             .appending(path: "GoMeetTests-\(UUID().uuidString)", directoryHint: .isDirectory)
         persistence = MeetingPersistence(fileURL: directory.appending(path: "meetings.json"))
     }

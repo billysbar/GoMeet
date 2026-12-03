@@ -70,7 +70,7 @@ final class MeetingStore {
     init(
         persistence: MeetingPersistence = MeetingPersistence(fileURL: MeetingPersistence.defaultFileURL),
         now: @escaping () -> Date = Date.init,
-        calendar: Calendar = .current
+        calendar: Calendar = .autoupdatingCurrent
     ) {
         self.persistence = persistence
         self.now = now

@@ -15,6 +15,9 @@ struct PopoverView: View {
     @State private var editingID: UUID?
     @State private var showingSettings = false
     @FocusState private var addFieldFocused: Bool
+    /// The popover's own window, so other windows becoming key (a ring
+    /// panel, a sheet) don't reset the popover.
+    @State private var popoverWindow: NSWindow?
 
     static let width: CGFloat = 300
     static let maxListHeight: CGFloat = 340
@@ -77,7 +80,9 @@ struct PopoverView: View {
         .focusEffectDisabled()
         // MenuBarExtra keeps its window around, so onAppear fires only once.
         // Refresh each time the popover is shown.
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
+        .background(WindowReader(window: $popoverWindow))
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { note in
+            guard isPopover(note) else { return }
             loginItem.refresh()
             Task { await alerts.refreshPermission() }
             if newTitle.isEmpty { newTime = Self.nextHalfHour(after: Date()) }
@@ -86,13 +91,19 @@ struct PopoverView: View {
             }
         }
         // Closing the popover abandons an open edit.
-        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { _ in
+        .onReceive(NotificationCenter.default.publisher(for: NSWindow.didResignKeyNotification)) { note in
+            guard isPopover(note) else { return }
             editingID = nil
             showingSettings = false
         }
         .onChange(of: store.todaysMeetings.map(\.id)) { _, ids in
             if let id = editingID, !ids.contains(id) { editingID = nil }
         }
+    }
+
+    /// True for the popover's window (or any window until it's known).
+    private func isPopover(_ note: Notification) -> Bool {
+        popoverWindow == nil || (note.object as? NSWindow) === popoverWindow
     }
 
     private var addRow: some View {
@@ -280,5 +291,20 @@ struct EmptyStateView: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, minHeight: 110)
+    }
+}
+
+/// Reports the window its view ends up in.
+private struct WindowReader: NSViewRepresentable {
+    @Binding var window: NSWindow?
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        DispatchQueue.main.async { window = view.window }
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) {
+        if window == nil { DispatchQueue.main.async { window = view.window } }
     }
 }

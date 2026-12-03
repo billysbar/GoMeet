@@ -1,7 +1,7 @@
 import Foundation
 import Testing
 
-struct MeetingPersistenceTests {
+final class MeetingPersistenceTests {
     let directory: URL
     let persistence: MeetingPersistence
 
@@ -11,6 +11,8 @@ struct MeetingPersistenceTests {
         // Deliberately not created: save() must create it.
         persistence = MeetingPersistence(fileURL: directory.appending(path: "meetings.json"))
     }
+
+    deinit { try? FileManager.default.removeItem(at: directory) }
 
     @Test func missingFileLoadsAsMissing() {
         #expect(persistence.load() == .missing)
@@ -34,6 +36,28 @@ struct MeetingPersistenceTests {
         #expect(result == .quarantined(expected))
         #expect(!FileManager.default.fileExists(atPath: persistence.fileURL.path))
         #expect(try Data(contentsOf: expected) == Data("{ not json".utf8))
+    }
+
+    @Test func debugFileQuarantinesUnderItsOwnName() throws {
+        let debug = MeetingPersistence(fileURL: directory.appending(path: "meetings-debug.json"))
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        try Data("{ not json".utf8).write(to: debug.fileURL)
+        #expect(debug.load(now: Date(timeIntervalSince1970: 42)) == .quarantined(directory.appending(path: "meetings-debug.corrupt-42.json")))
+    }
+
+    @Test func oldQuarantinedFilesAreDeletedOnLoad() throws {
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let now = Date(timeIntervalSince1970: 100 * 24 * 3600)
+        let old = directory.appending(path: "meetings.corrupt-\(Int(now.timeIntervalSince1970) - 31 * 24 * 3600).json")
+        let recent = directory.appending(path: "meetings.corrupt-\(Int(now.timeIntervalSince1970) - 24 * 3600).json")
+        let other = directory.appending(path: "meetings-debug.corrupt-1.json")  // another build's: untouched
+        for url in [old, recent, other] { try Data("x".utf8).write(to: url) }
+
+        _ = persistence.load(now: now)
+
+        #expect(!FileManager.default.fileExists(atPath: old.path))
+        #expect(FileManager.default.fileExists(atPath: recent.path))
+        #expect(FileManager.default.fileExists(atPath: other.path))
     }
 
     @Test func unreadableFileReportsUnreadable() throws {
