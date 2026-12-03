@@ -99,7 +99,7 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 
 | App | What it is |
 | :-- | :-- |
-| ✅ [**GoTodo**](https://github.com/billysbar/GoTODO) | A fast to-do list in the macOS menu bar · open source |
+| ✅ [**GoTodo**](https://github.com/billysbar/GoTodo) | A fast to-do list in the macOS menu bar · open source |
 | 🔔 **GoMeet** *(this app)* | Today's meetings in the menu bar, with alerts before each one · open source |
 | 🚦 [**GoNoGo**](https://usegonogo.com/) | [usegonogo.com](https://usegonogo.com/) · closed source |
 
