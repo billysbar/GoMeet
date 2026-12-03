@@ -1,6 +1,6 @@
 # GoMeet
 
-A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time, type a title, press Enter. GoMeet alerts you **10 minutes** and **2 minutes** before each meeting. There's no Dock icon, no calendar sync, and no other days: at midnight the list starts fresh.
+A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time, type a title, press Enter. By default GoMeet alerts you **10 minutes** and **2 minutes** before each meeting (the first alert can be 5, 10, 15 or 30 minutes, the final one 1, 2 or 3). There's no Dock icon, no calendar sync, and no other days: at midnight the list starts fresh.
 
 <table>
   <tr>
