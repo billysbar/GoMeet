@@ -101,6 +101,6 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 | :-- | :-- |
 | ✅ [**GoTodo**](https://github.com/billysbar/GoTodo) | A fast to-do list in the macOS menu bar · open source |
 | 🔔 **GoMeet** *(this app)* | Today's meetings in the menu bar, with alerts before each one · open source |
-| 🚦 [**GoNoGo**](https://usegonogo.com/) | [usegonogo.com](https://usegonogo.com/) · closed source |
+| 🚦 [**GoNoGo**](https://usegonogo.com/) | A free Chrome and Edge extension that flags hotel listings that allow pets · closed source |
 
 </div>
