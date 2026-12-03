@@ -32,7 +32,7 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
 
 ## Install without Xcode
 
-Download `GoMeet-<version>.zip` from the [latest release](https://github.com/billysbar/GoMeet/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoMeet-<version>.zip.sha256`). Unzip it and drag **GoMeet** into `/Applications`.
+Download `GoMeet-<version>.zip` from the [latest release](https://github.com/billysbar/GoMeet/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoMeet-<version>.zip.sha256`). Safari unzips downloads automatically and moves the zip to the Trash, so the check needs the zip: restore it from the Trash, or turn off Safari → Settings → General → "Open 'safe' files after downloading" before downloading. Unzip it and drag **GoMeet** into `/Applications`.
 
 GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either:
 

@@ -60,7 +60,7 @@
   <p>Download the zip from the <a href="https://github.com/billysbar/GoMeet/releases/latest">latest release</a>, unzip it and drag <strong>GoMeet</strong> to <code>/Applications</code>.</p>
   <p>GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
   <pre><code>xattr -dr com.apple.quarantine /Applications/GoMeet.app</code></pre>
-  <p>After an update macOS may ask again for notification permission. You can check the download against the <code>.sha256</code> file on the release page, or <a href="https://github.com/billysbar/GoMeet#install-or-update-from-source">build it yourself</a> from the source.</p>
+  <p>After an update macOS may ask again for notification permission. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoMeet#install-or-update-from-source">build it yourself</a> from the source.</p>
 
   <h2>Privacy</h2>
   <p>Everything stays on your Mac, in <code>~/Library/Application Support/GoMeet/</code>. Meetings from earlier days are deleted at midnight. The code is open, so you can check this.</p>
