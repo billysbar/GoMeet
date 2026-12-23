@@ -20,6 +20,7 @@
   main { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
   h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; }
   h2 { font-size: 26px; margin: 56px 0 12px; }
+  h3 { font-size: 19px; margin: 32px 0 8px; }
   p.lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
   a { color: var(--accent); }
   .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
@@ -57,10 +58,15 @@
   </ul>
 
   <h2>Install</h2>
+  <p>With <a href="https://brew.sh">Homebrew</a>:</p>
+  <pre><code>brew install --cask billysbar/tap/GoMeet</code></pre>
+  <p>Then open GoMeet from <code>/Applications</code>. The cask clears the download flag that would make macOS block the app. To update, run <code>brew update &amp;&amp; brew upgrade --cask gomeet</code>. To remove it, run <code>brew uninstall --cask gomeet</code>, which keeps your meetings. The <a href="https://github.com/billysbar/GoMeet#install-with-homebrew">README</a> has more, including what to do if you already have GoMeet installed.</p>
+
+  <h3>Or install it manually</h3>
   <p>Download the zip from the <a href="https://github.com/billysbar/GoMeet/releases/latest">latest release</a>, unzip it and drag <strong>GoMeet</strong> to <code>/Applications</code>.</p>
   <p>GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
   <pre><code>xattr -dr com.apple.quarantine /Applications/GoMeet.app</code></pre>
-  <p>After an update macOS may ask again for notification permission. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoMeet#install-or-update-from-source">build it yourself</a> from the source.</p>
+  <p>However you install it, after an update macOS may ask again for notification permission, and you may need to switch Launch at login off and on. You can check the download against the <code>.sha256</code> file on the release page (Safari unzips downloads and trashes the zip, so restore it from the Trash first, or turn off <em>Open &ldquo;safe&rdquo; files after downloading</em> in Safari&rsquo;s General settings), or <a href="https://github.com/billysbar/GoMeet#install-or-update-from-source">build it yourself</a> from the source.</p>
 
   <h2>Privacy</h2>
   <p>Everything stays on your Mac, in <code>~/Library/Application Support/GoMeet/</code>. Meetings from earlier days are deleted at midnight. The code is open, so you can check this.</p>
@@ -68,6 +74,7 @@
   <h2>More apps by the same developer</h2>
   <ul>
     <li><a href="https://billysbar.github.io/GoTodo/"><strong>GoTodo</strong></a>: a small to-do list in the menu bar. Open source.</li>
+    <li><a href="https://github.com/billysbar/GoPhotoSort"><strong>GoPhotoSort</strong></a>: a command-line tool for macOS and Linux that sorts photos and videos into folders by location and date. Open source.</li>
     <li><a href="https://usegonogo.com/"><strong>GoNoGo</strong></a>: a free Chrome and Edge extension that flags hotel listings that allow pets, so you can avoid them. Closed source.</li>
   </ul>
 

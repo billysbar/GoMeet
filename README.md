@@ -30,7 +30,32 @@ A tiny macOS menu bar app for **today's meetings**. Click the bell, pick a time,
 - macOS 15 or later
 - To build it: Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Install without Xcode
+## Install with Homebrew
+
+```sh
+brew install --cask billysbar/tap/GoMeet
+```
+
+Then open **GoMeet** from `/Applications`, and allow notifications when macOS asks. GoMeet isn't signed with a paid Apple Developer ID, so macOS would normally block it. The cask clears the download (quarantine) flag from `GoMeet.app`, and from nothing else, so it opens without the steps below.
+
+If you already have GoMeet in `/Applications`, Homebrew won't replace it. Quit GoMeet and move the old copy to the Trash first. Your meetings and settings are kept.
+
+**Update:**
+
+```sh
+brew update && brew upgrade --cask gomeet
+```
+
+The signature changes with each version, so after an update macOS may ask again for notifications, and you may need to switch **Launch at login** off and on in Settings.
+
+**Uninstall:** switch off **Launch at login** first, then run one of these:
+
+```sh
+brew uninstall --cask gomeet         # removes the app, keeps your meetings
+brew uninstall --cask --zap gomeet   # also removes ~/Library/Application Support/GoMeet
+```
+
+## Install manually
 
 Download `GoMeet-<version>.zip` from the [latest release](https://github.com/billysbar/GoMeet/releases/latest), and check it against the `.sha256` file if you like (`shasum -a 256 -c GoMeet-<version>.zip.sha256`). Safari unzips downloads automatically and moves the zip to the Trash, so the check needs the zip: restore it from the Trash, or turn off Safari → Settings → General → "Open 'safe' files after downloading" before downloading. Unzip it and drag **GoMeet** into `/Applications`.
 
@@ -40,6 +65,8 @@ GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first
 - run `xattr -dr com.apple.quarantine /Applications/GoMeet.app` in Terminal, then open it.
 
 Because the signature is ad-hoc, it changes with each version. After an update, macOS may ask again for notifications, and you may need to switch **Launch at login** off and on. The app has no network access, and the source here is what's built. Prefer to build it yourself? Use the section below.
+
+To update, quit GoMeet and replace the copy in `/Applications` with the new one. To uninstall, switch off **Launch at login**, quit GoMeet and move it to the Trash. Your meetings stay in `~/Library/Application Support/GoMeet` until you delete that folder.
 
 ## Install or update (from source)
 
@@ -56,7 +83,7 @@ Builds are ad-hoc signed by default, so every install has a new signature and ma
 
 ## Releasing
 
-`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoMeet-<version>.zip` and its SHA-256. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It prints the `gh release create` command to publish it.
+`scripts/release.sh` builds the universal, ad-hoc signed `dist/GoMeet-<version>.zip` and its SHA-256, and a matching Homebrew cask, `dist/gomeet.rb`. It needs a clean tree and HEAD tagged `v<MARKETING_VERSION>`. It publishes nothing: it prints the `gh release create` command, then the steps to copy the cask to [the tap](https://github.com/billysbar/homebrew-tap) once the release is published.
 
 ## Development
 
@@ -101,6 +128,7 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 | :-- | :-- |
 | ✅ [**GoTodo**](https://github.com/billysbar/GoTodo) | A fast to-do list in the macOS menu bar · open source |
 | 🔔 **GoMeet** *(this app)* | Today's meetings in the menu bar, with alerts before each one · open source |
+| 📷 [**GoPhotoSort**](https://github.com/billysbar/GoPhotoSort) | A command-line tool for macOS and Linux that sorts photos and videos into folders by location and date · open source |
 | 🚦 [**GoNoGo**](https://usegonogo.com/) | A free Chrome and Edge extension that flags hotel listings that allow pets · closed source |
 
 </div>
