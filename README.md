@@ -129,6 +129,7 @@ The app icon lives in `GoMeet/Assets.xcassets/AppIcon.appiconset` and is generat
 | ✅ [**GoTodo**](https://github.com/billysbar/GoTodo) | A fast to-do list in the macOS menu bar · open source |
 | 🔔 **GoMeet** *(this app)* | Today's meetings in the menu bar, with alerts before each one · open source |
 | 📷 [**GoPhotoSort**](https://github.com/billysbar/GoPhotoSort) | A command-line tool for macOS and Linux that sorts photos and videos into folders by location and date · open source |
+| 🔖 [**GoLLuM**](https://github.com/billysbar/GoLLuM) | A terminal tool that shows which Claude Code and Copilot CLI sessions need you, and where you were in each · open source |
 | 🚦 [**GoNoGo**](https://usegonogo.com/) | A free Chrome and Edge extension that flags hotel listings that allow pets · closed source |
 
 </div>
