@@ -23,7 +23,6 @@
   h3 { font-size: 19px; margin: 32px 0 8px; }
   p.lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; }
   a { color: var(--accent); }
-  .button { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
   .meta { color: var(--muted); font-size: 14px; margin-top: 10px; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 32px; align-items: start; }
   figure { margin: 0; background: var(--card); border-radius: 14px; padding: 14px; }
@@ -34,13 +33,20 @@
   pre { background: var(--card); padding: 14px 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
   pre code { padding: 0; }
   footer { color: var(--muted); font-size: 14px; margin-top: 64px; }
+  .get { margin-top: 28px; }
+  .get pre { margin: 0 0 12px; font-size: 16px; }
+  .get a { font-weight: 600; }
+  @media (max-width: 480px) { .get code { font-size: 12px; } }
 </style>
 </head>
 <body>
 <main>
   <h1>GoMeet</h1>
   <p class="lead">A tiny menu bar app for <strong>today's meetings</strong>. Pick a time, type a title, press Enter. Get alerted 10 and 2 minutes before by default, and change the times in Settings.</p>
-  <a class="button" href="https://github.com/billysbar/GoMeet/releases/latest">Download for macOS</a>
+  <div class="get">
+    <pre><code>brew install --cask billysbar/tap/GoMeet</code></pre>
+    <a href="#manual">Or download it without Homebrew</a>
+  </div>
   <div class="meta">Free and open source (MIT) · macOS 15 or later · Apple silicon and Intel</div>
 
   <div class="shots">
@@ -62,7 +68,7 @@
   <pre><code>brew install --cask billysbar/tap/GoMeet</code></pre>
   <p>Then open GoMeet from <code>/Applications</code>. The cask clears the download flag that would make macOS block the app. To update, run <code>brew update &amp;&amp; brew upgrade --cask gomeet</code>. To remove it, run <code>brew uninstall --cask gomeet</code>, which keeps your meetings. The <a href="https://github.com/billysbar/GoMeet#install-with-homebrew">README</a> has more, including what to do if you already have GoMeet installed.</p>
 
-  <h3>Or install it manually</h3>
+  <h3 id="manual">Or install it manually</h3>
   <p>Download the zip from the <a href="https://github.com/billysbar/GoMeet/releases/latest">latest release</a>, unzip it and drag <strong>GoMeet</strong> to <code>/Applications</code>.</p>
   <p>GoMeet isn't signed with a paid Apple Developer ID, so macOS blocks it the first time. Either open it, then go to <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>, or run:</p>
   <pre><code>xattr -dr com.apple.quarantine /Applications/GoMeet.app</code></pre>
@@ -74,7 +80,7 @@
   <h2>More apps by the same developer</h2>
   <ul>
     <li><a href="https://billysbar.github.io/GoTodo/"><strong>GoTodo</strong></a>: a small to-do list in the menu bar. Open source.</li>
-    <li><a href="https://github.com/billysbar/GoPhotoSort"><strong>GoPhotoSort</strong></a>: a command-line tool for macOS and Linux that sorts photos and videos into folders by location and date. Open source.</li>
+    <li><a href="https://billysbar.github.io/GoPhotoSort/"><strong>GoPhotoSort</strong></a>: a command-line tool for macOS and Linux that sorts photos and videos into folders by location and date. Open source.</li>
     <li><a href="https://billysbar.github.io/GoLLuM/"><strong>GoLLuM</strong></a>: a terminal tool that shows which Claude Code and Copilot CLI sessions need you, and where you were in each. Open source.</li>
     <li><a href="https://usegonogo.com/"><strong>GoNoGo</strong></a>: a free Chrome and Edge extension that flags hotel listings that allow pets, so you can avoid them. Closed source.</li>
   </ul>
